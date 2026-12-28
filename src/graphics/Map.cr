@@ -522,6 +522,7 @@ module Crystal2Day
     property objects = Array(MapObject).new(initial_capacity: MAP_OBJECT_LAYER_INITIAL_CAPACITY)
     property parallax : Crystal2Day::Coords = Crystal2Day.xy(1.0, 1.0)
     property offset : Crystal2Day::Coords = Crystal2Day.xy
+    property name : String = ""
 
     def initialize(layer : Tiled::ObjectGroup)
       # TODO: Implement more features like drawing order, offsets, parallaxes and more
@@ -533,6 +534,8 @@ module Crystal2Day
 
       @offset.x = layer.offsetx
       @offset.y = layer.offsety
+
+      @name = layer.name
 
       layer.array_object.each do |obj|
         @objects.push(MapObject.new(obj))
