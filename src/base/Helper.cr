@@ -28,7 +28,13 @@ module Crystal2DayHelper
 
   # NOTE: This is still an early feature, so it might change completely in the future
   macro preload_json_file(filename)
-    Crystal2DayHelper::PRELOADED_JSON_FILES[{{filename}}] = {{read_file(filename)}}
+    Crystal2DayHelper::PRELOADED_JSON_FILES[{{ filename }}] = {{ read_file(filename) }}
+  end
+
+  PRELOADED_TEXTURE_FILES = {} of String => String
+
+  macro preload_texture_file(filename)
+    Crystal2DayHelper::PRELOADED_TEXTURE_FILES[{{ filename }}] = {{ read_file(filename) }}
   end
 end
 

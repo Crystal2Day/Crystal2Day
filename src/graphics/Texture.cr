@@ -27,8 +27,13 @@ module Crystal2Day
 
       full_filename = Crystal2Day.convert_to_absolute_path(filename)
 
-      loaded_surface = LibSDL.img_load(full_filename)
-      Crystal2Day.error "Could not load image from file #{full_filename}" unless loaded_surface
+      if Crystal2DayHelper::PRELOADED_TEXTURE_FILES[filename]?
+        data_array = Crystal2DayHelper::PRELOADED_TEXTURE_FILES[filename]
+        loaded_surface = LibSDL.img_load_io(LibSDL.iofrom_mem(data_array.bytes, data_array.bytes.size), closeio: LibSDL::CTRUE)
+      else
+        loaded_surface = LibSDL.img_load(full_filename)
+        Crystal2Day.error "Could not load image from file #{full_filename}" unless loaded_surface
+      end
 
       @data = LibSDL.create_texture_from_surface(renderer_data, loaded_surface)
       Crystal2Day.error "Could not create texture from file #{full_filename}" unless @data
